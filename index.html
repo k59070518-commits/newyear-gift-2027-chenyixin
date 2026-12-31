@@ -314,7 +314,7 @@ body[data-view=home] .address:before{transform:rotate(180deg)}
 <section class="hud" aria-label="播放控制">
  <button id="pause" aria-label="暂停" title="播放或暂停"><svg aria-hidden="true"><use id="pauseIcon" href="#i-pause"/></svg></button>
  <button id="restart" aria-label="重播" title="重播"><svg aria-hidden="true"><use href="#i-restart"/></svg></button>
- <input id="seek" title="播放进度" aria-label="播放进度" type="range" min="0" max="30.048" step=".016" value="0">
+ <input id="seek" title="播放进度" aria-label="播放进度" type="range" min="0" max="35.6" step=".016" value="0">
  <time id="readout">00:00</time>
  <button id="again" title="写祝福" aria-label="写祝福" hidden><svg aria-hidden="true"><use href="#i-edit"/></svg><span class="caption">写祝福</span></button>
  <button id="home" aria-label="回到首页" title="回到首页"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
@@ -498,7 +498,9 @@ function creature(t) {
  [26.56,46,42,-68,81,5.16,-.25,.29],
  [27.8,16,51,-99,81,5.57,-.27,.32],
  [29.27,-26,59,-118,81,6.01,-.11,.18],
- [30.9,-76,60,-120,81,6.43,.18,-.34],
+ [32.2,-49,56,-108,81,6.29,-.04,.03],
+ [33.9,-63.5,51.3,-94.6,81,6.26,-.075,.1],
+ [35.6,-67.4,50.41,-92.26,81,6.25,-.08,.12]
  ],t);
  const rot=p=>ry(rz(rx(p,roll),pitch),yaw);
  return [[x,y,z,scale],rot([1,0,0]),rot([0,1,0]),rot([0,0,1])];
@@ -515,7 +517,9 @@ function companion(t){
   [26.74,20,25,-81,5.42,-.25,.22],
   [27.8,12,25,-98,5.87,-.13,.25],
   [29.17,6,32,-104,6.27,-.23,.16],
-  [30.75,-23,42,-110,6.22,-.24,.18]
+  [32.2,-20.8,32.6,-99.4,6.28,-.15,.16],
+  [33.9,-36.8,27.0,-87.6,6.30,-.07,.15],
+  [35.6,-41.8,26.25,-85.4,6.30,-.05,.15]
  ],t);
  const rot=p=>ry(rz(rx(p,roll),pitch),yaw);
  return [[x,y,z,38],rot([1,0,0]),rot([0,1,0]),rot([0,0,1])];
@@ -589,7 +593,8 @@ function filmCamera(t,ar=16/9,view='main'){
     [27.38,-26,8,4, 18,30,-77,   3,52],
     [28.25,-19,11,16, 1,32,-88,   4,50],
     [29.07,-11,16,23,-7,35,-96,  2,49],
-    [30.1,-1,19,26, -12,35,-94, .6,49]
+    [30.1,-1,19,26, -12,35,-94, .6,49],
+    [35.6,0,26,28, -46.86,34.43,-83.84, 0,50]
   ],t);
   if(t<3.68){
      let l=letter(t);
@@ -2426,7 +2431,7 @@ function township(systems){
        pavilion(p,r.r(6.3,12.3),r.a([2,3,4,5]),r.r(3.7,5.),u,0,r()<.27?1:0);
     }
  }
- wire.push(systems,'silkTown','beaconVS',-1,31);
+ wire.push(systems,'silkTown','beaconVS',-1,60);
  const geo=mesh.result(); 
  systems.push({name:'cityLights',vs:'lampVS',fs:'glowFS',attrs:['lightPos','lightTint'],segments:1,from:-10,to:40,data:new Float32Array(lamps)});
  return {...geo,lanterns:new Float32Array(lanterns)}
@@ -3247,7 +3252,7 @@ function fireworksLetter(factory,wish,systems,personal=false) {
    let x=w.samples[q]*height2,y=w.samples[q+1]*height2+height2*1.32*((cut.length-1)*.5-j);
    signature.push(x,y,(i/num+j)/cut.length,personal?height2*height2*w.area:w.ratio,r,g,random(),random());
  }
- systems.push({name:'promise',vs:'noteVS',fs:'glowFS',attrs:['notePoint','seeds'],from:26.01,to:34,segments:1,data:new Float32Array(signature)});
+ systems.push({name:'promise',vs:'noteVS',fs:'glowFS',attrs:['notePoint','seeds'],from:26.01,to:60,segments:1,data:new Float32Array(signature)});
 }
 const scriptVS=radiance+`
 layout(location=0)in vec4 namePt;
@@ -3894,7 +3899,7 @@ function finsBank(systems){
    let s=rng(),v=rng();
    add(ridge(s,v),8,s,v,rng.r(.026,.081),rng.a([ice,azure,sun]),.86)
  }
- P.push(systems,'oceanEmbroidery','whalePearlVS',8.68,31,{swim:true});
+ P.push(systems,'oceanEmbroidery','whalePearlVS',8.68,60,{swim:true});
 }
 
 ;
@@ -4419,9 +4424,9 @@ if(valid(linked))gift=linked;
 gift={to:clean(gift.to),note:clean(gift.note),split:Number.isSafeInteger(gift.split)?gift.split:0,font:'WishBrush,"KaiTi","STKaiti","Noto Serif SC","Microsoft YaHei",serif'};
 const sourcePage='<!doctype html>\n'+document.documentElement.outerHTML;
 const defaultData=holder.outerHTML;
-const clip=30.048;
+const clip=35.6;
 let canvas=arena,engine,aspect=0,cardHash='',lastFrame=0,view='loading',start=0,time=0,anim=0,raf=0,more=0,toastToken=0,hideToken=0,aspectToken=0;
-let picked='',soundURL='',song=new Audio(),hadAudio=false,wasPlaying=false; const BGM_CDN='https://cdn.jsdelivr.net/gh/k59070518-commits/newyear-gift-2027@main/bgm.mp3',BGM_LOCAL='bgm.mp3',BGM_VOL=.72; let isDefaultBgm=false;
+let picked='',soundURL='',song=new Audio(),hadAudio=false,wasPlaying=false; const BGM_CDN='https://cdn.jsdelivr.net/gh/k59070518-commits/newyear-gift-2027-chenyixin@main/bgm.mp3',BGM_LOCAL='bgm.mp3',BGM_VOL=.72; let isDefaultBgm=false;
 let reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let beforeSeek=false,dragging=false,seeked=0;
 function info(message){
