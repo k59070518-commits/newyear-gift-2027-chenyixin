@@ -4426,7 +4426,7 @@ const sourcePage='<!doctype html>\n'+document.documentElement.outerHTML;
 const defaultData=holder.outerHTML;
 const clip=35.6;
 let canvas=arena,engine,aspect=0,cardHash='',lastFrame=0,view='loading',start=0,time=0,anim=0,raf=0,more=0,toastToken=0,hideToken=0,aspectToken=0;
-let picked='',soundURL='',song=new Audio(),hadAudio=false,wasPlaying=false; const BGM_CDN='https://cdn.jsdelivr.net/gh/k59070518-commits/newyear-gift-2027-chenyixin@main/bgm.mp3',BGM_LOCAL='bgm.mp3',BGM_VOL=.72; let isDefaultBgm=false;
+let picked='',soundURL='',song=new Audio(),hadAudio=false,wasPlaying=false; const BGM_CDN='bgm.mp3',BGM_LOCAL='https://k59070518-commits.github.io/newyear-gift-2027-chenyixin/bgm.mp3',BGM_VOL=.72; let isDefaultBgm=false;
 let reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let beforeSeek=false,dragging=false,seeked=0;
 function info(message){
@@ -4685,7 +4685,7 @@ function setupBgm(){
  if(!song.isConnected){song.style.display='none';document.body.appendChild(song)}
  $('soundName').textContent='换音乐';
  $('music').title='背景音乐：Talking to the Moon · Bruno Mars（点击可换成本地音乐）';
- song.onerror=()=>{if(!isDefaultBgm)return;if(soundURL===BGM_CDN){soundURL=BGM_LOCAL;song.src=BGM_LOCAL;song.load();if(view==='play'){try{song.currentTime=Math.min(time,30);song.play()}catch(e){}}return}hadAudio=false;soundURL='';isDefaultBgm=false;$('soundName').textContent='选音乐';$('music').title='从此设备选一首歌';info('背景音乐未能加载，烟花会继续')};
+ song.onerror=()=>{if(!isDefaultBgm)return;if(soundURL===BGM_CDN){soundURL=BGM_LOCAL;song.src=BGM_LOCAL;song.load();if(view==='play'){try{song.currentTime=Math.min(time,clip);song.play()}catch(e){}}return}hadAudio=false;soundURL='';isDefaultBgm=false;$('soundName').textContent='选音乐';$('music').title='从此设备选一首歌';info('背景音乐未能加载，烟花会继续')};
  song.onended=()=>{hadAudio=false;start=performance.now()-Math.min(clip,song.duration||time)*1000};
 }
 function connect(){
